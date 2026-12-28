@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin SalonFlow</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #101010;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .login {
+      background: #202020;
+      width: 100%;
+      max-width: 400px;
+      padding: 28px;
+      border-radius: 16px;
+    }
+
+    h1 {
+      color: #d6ad60;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #aaa;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 8px;
+      color: #d6ad60;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #444;
+      border-radius: 8px;
+      background: #292929;
+      color: white;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 22px;
+      border: none;
+      border-radius: 8px;
+      background: #d6ad60;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    #pesan {
+      margin-top: 15px;
+      color: #ff9999;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login">
+    <h1>SalonFlow</h1>
+    <p>Login Administrator</p>
+
+    <form id="loginForm">
+      <label>Email Admin</label>
+      <input type="email" required placeholder="Email admin">
+
+      <label>Password</label>
+      <input type="password" required placeholder="Password">
+
+      <button type="submit">Masuk</button>
+      <div id="pesan"></div>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("loginForm")
+      .addEventListener("submit", function(event) {
+        event.preventDefault();
+        document.getElementById("pesan").textContent =
+          "Login belum terhubung ke Supabase.";
+      });
+  </script>
+
+</body>
+</html>
