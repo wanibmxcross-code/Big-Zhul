@@ -4,13 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin SalonFlow</title>
+  <title>SalonFlow Admin</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: Arial, sans-serif;
@@ -68,40 +67,83 @@
       background: #d6ad60;
       font-weight: bold;
       font-size: 16px;
+      cursor: pointer;
     }
 
     #pesan {
-      margin-top: 15px;
-      color: #ff9999;
+      margin-top: 18px;
+      line-height: 1.5;
+      text-align: center;
     }
   </style>
 </head>
-<body>
 
+<body>
   <div class="login">
     <h1>SalonFlow</h1>
     <p>Login Administrator</p>
 
     <form id="loginForm">
-      <label>Email Admin</label>
-      <input type="email" required placeholder="Email admin">
+      <label for="email">Email Admin</label>
+      <input id="email" type="email" required placeholder="Email admin">
 
-      <label>Password</label>
-      <input type="password" required placeholder="Password">
+      <label for="password">Password</label>
+      <input id="password" type="password" required placeholder="Password">
 
-      <button type="submit">Masuk</button>
+      <button id="loginButton" type="submit">Masuk</button>
       <div id="pesan"></div>
     </form>
   </div>
 
   <script>
-    document.getElementById("loginForm")
-      .addEventListener("submit", function(event) {
-        event.preventDefault();
-        document.getElementById("pesan").textContent =
-          "Login belum terhubung ke Supabase.";
-      });
-  </script>
+    const SUPABASE_URL ="https://tfvlqbmdyahhrasvtew.supabase.co";
+    const SUPABASE_KEY ="sb_publishable_EHbjtknKx19JI_uHJzeGFA_58iHZMFb";
 
+    const client = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const form = document.getElementById("loginForm");
+    const pesan = document.getElementById("pesan");
+    const tombol = document.getElementById("loginButton");
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      tombol.disabled = true;
+      pesan.style.color = "#d6ad60";
+      pesan.textContent = "Memeriksa akun...";
+
+      try {
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        const { error } = await client.auth.signInWithPassword({
+          email,
+          password
+        });
+
+        if (error) throw error;
+
+        const { data: isAdmin, error: adminError } =
+          await client.rpc("is_salon_admin");
+
+        if (adminError || isAdmin !== true) {
+          await client.auth.signOut();
+          throw new Error("Akun ini tidak memiliki akses admin.");
+        }
+
+        pesan.style.color = "#7ddd91";
+        pesan.textContent = "Login berhasil. Admin terverifikasi.";
+
+      } catch (error) {
+        pesan.style.color = "#ff7777";
+        pesan.textContent = "Gagal: " + error.message;
+      } finally {
+        tombol.disabled = false;
+      }
+    });
+  </script>
 </body>
 </html>
